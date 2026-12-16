@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.gleycepaula.adv.br/sitemap.xml
