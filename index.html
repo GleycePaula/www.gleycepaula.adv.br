@@ -262,14 +262,6 @@ footer b{color:var(--creme);font-weight:700}
   <!-- 1. Topo -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
-      <div class="scene" aria-hidden="true">
-        <div class="fl f1" data-depth=".35"><svg viewBox="0 0 100 130"><path class="p" d="M8 4h62l22 22v100H8z"/><path class="l" d="M70 4v22h22"/><path class="k" d="M20 34h46"/><path class="l" d="M20 48h60M20 58h52M20 68h60M20 78h40"/><rect class="l" x="20" y="88" width="60" height="16"/><path class="l" d="M50 88v16"/><path class="k" d="M22 120c5-9 9 3 13-3s6-7 10-1 7-4 11-2"/></svg></div>
-        <div class="fl f2" data-depth=".22"><svg viewBox="0 0 100 130"><rect class="c" x="10" y="6" width="80" height="118" rx="4"/><path class="l" d="M20 6v118" opacity=".5"/><circle class="l" cx="55" cy="50" r="15"/><path class="l" d="M55 40l3 7h7l-6 5 2 8-6-5-6 5 2-8-6-5h7z"/><path class="l" d="M36 88h38M42 98h26"/></svg></div>
-        <div class="fl f3 thin" data-depth=".5"><svg viewBox="0 0 100 100"><path class="l" d="M50 14v70M32 84h36M16 26h68"/><circle class="l" cx="50" cy="11" r="3"/><path class="l" d="M16 26 6 52M16 26l10 26M84 26 74 52M84 26l10 26M6 52a10 6 0 0 0 20 0M74 52a10 6 0 0 0 20 0"/></svg></div>
-        <div class="fl f4" data-depth=".28"><svg viewBox="0 0 100 120"><path class="p" d="M10 4h80v104l-8-6-8 6-8-6-8 6-8-6-8 6-8-6-8 6-8-6-8 6z"/><path class="k" d="M20 18h34"/><path class="l" d="M20 34h34M68 34h12M20 48h28M68 48h12M20 62h38M68 62h12M20 76h60"/><path class="k" d="M20 90h22M62 90h18"/></svg></div>
-        <div class="fl f5" data-depth=".42"><svg viewBox="0 0 100 70"><path class="p" d="M16 52a34 34 0 0 1 68 0z"/><path class="l" d="M44 52V19h12v33"/><rect class="p" x="6" y="52" width="88" height="9" rx="4"/></svg></div>
-        <i class="spk s1"></i><i class="spk s2"></i><i class="spk s3"></i>
-      </div>
       <div class="hero-text">
         <p class="pre">Advogada trabalhista em Belo Horizonte · On-line em todo o Brasil</p>
         <h1 id="hero-title">Clareza trabalhista para quem <em>emprega</em> e para quem trabalha.</h1>
@@ -529,7 +521,7 @@ footer b{color:var(--creme);font-weight:700}
       <p class="lead">Seja empresa ou trabalhador, na primeira conversa eu entendo o que está acontecendo e explico os caminhos possíveis.</p>
       <div class="cta-row" style="justify-content:center"><a class="btn light wa" data-msg="empresa" href="#">Sou empresa</a><a class="btn ghost-light wa" data-msg="trab" href="#">Sou trabalhador</a></div>
       <div class="channels">
-        <div class="channel"><span>WhatsApp</span><strong id="whats-num">(31) 97116-4871</strong><button class="copy" type="button" id="copy-whats">Copiar número</button></div>
+        <div class="channel"><span>WhatsApp</span><a class="wa" href="https://wa.me/5531971164871">(31) 97116-4871</a></div>
         <div class="channel"><span>Instagram</span><a href="https://www.instagram.com/gleycepaula.adv/" target="_blank" rel="noopener">@gleycepaula.adv</a></div>
       </div>
     </div>
@@ -554,12 +546,6 @@ footer b{color:var(--creme);font-weight:700}
   };
   for (const a of document.querySelectorAll('a.wa')) { a.href = 'https://wa.me/5531971164871?text=' + encodeURIComponent(MSG[a.dataset.msg] || MSG.padrao); a.target = '_blank'; a.rel = 'noopener'; }
 
-  const btn = document.getElementById('copy-whats');
-  const num = document.getElementById('whats-num');
-  btn.addEventListener('click', () => {
-    const sel = () => { const r = document.createRange(); r.selectNodeContents(num); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Número selecionado'; };
-    try { navigator.clipboard.writeText(num.textContent.trim()).then(() => { btn.textContent = 'Número copiado'; }, sel); } catch (e) { sel(); }
-  });
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('js');
@@ -570,18 +556,6 @@ footer b{color:var(--creme);font-weight:700}
   for (const g of document.querySelectorAll('.head, .pain .wrap:first-child > div:first-child, .pains, .center-cta, .authority .wrap > div:first-child, .bio, .steps, .faq-list, .final .wrap')) [...g.children].forEach((c, i) => R(c, i * .08));
   document.querySelectorAll('.benefit').forEach((b, i) => [...b.children].forEach((c, j) => R(c, (i % 3) * .1 + j * .06)));
 
-  const fls = [...document.querySelectorAll('.fl')];
-  if (!reduce) {
-    let tick = false;
-    addEventListener('scroll', () => {
-      if (tick) return; tick = true;
-      requestAnimationFrame(() => {
-        const y = scrollY;
-        if (y < 1400) for (const f of fls) f.style.setProperty('--py', (-y * (+f.dataset.depth || .2)) + 'px');
-        tick = false;
-      });
-    }, { passive: true });
-  }
 
   const dock = document.getElementById('dock');
   const heroCta = document.getElementById('hero-cta');
