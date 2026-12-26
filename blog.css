@@ -106,3 +106,47 @@ footer b{color:var(--cafe)}
 .hot{display:inline-flex;align-items:center;gap:.4rem;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cafe);background:var(--surface);border:1px solid var(--line);padding:.25rem .6rem;border-radius:999px}
 .hot::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dourado)}
 footer{background:var(--papel)}
+
+/* Seções do blog */
+.sec-head{margin-bottom:1.8rem;display:flex;flex-direction:column;gap:.2rem}
+.sec-head .kicker{margin-bottom:.4rem}
+.sec-head h2{font-size:clamp(1.8rem,3.6vw,2.5rem)}
+.posts.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.posts[hidden]{display:none}
+.posts + .posts{padding-top:clamp(3rem,7vw,4.5rem)}
+
+/* ===== v3 ===== */
+.btn.ghost{background:transparent;color:var(--cafe)!important;border-color:var(--dourado)}
+/* Topo do blog em duas colunas */
+.blog-hero .wrap{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+@media (max-width:900px){.blog-hero .wrap{grid-template-columns:1fr}}
+.contact-card{background:var(--branco);border:1px solid var(--line);padding:1.6rem;display:grid;grid-template-columns:110px 1fr;gap:1.3rem;align-items:center;box-shadow:0 30px 60px -45px rgba(59,36,24,.35);position:relative}
+.contact-card::before{content:"";position:absolute;top:-10px;right:-10px;width:70px;height:70px;border-top:1px solid var(--dourado);border-right:1px solid var(--dourado)}
+.contact-card img{width:110px;height:138px;object-fit:cover;object-position:top;display:block;background:var(--surface)}
+.contact-card b{display:block;font-family:var(--f-title);font-size:1.6rem;color:var(--cafe);line-height:1.1}
+.contact-card small{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:.3rem 0 .8rem}
+.contact-card p{font-size:.95rem;color:var(--muted);margin-bottom:1rem}
+.contact-card .cta-row{grid-column:1/-1;gap:.6rem}
+.contact-card .cta-row .btn{flex:1 1 140px}
+@media (max-width:480px){.contact-card{grid-template-columns:84px 1fr}.contact-card img{width:84px;height:106px}}
+/* Ilustração por baixo da foto: nunca fica vazio */
+.ilu{position:absolute;inset:0;width:100%;height:100%;padding:12% 18%;opacity:.95}
+.card .cover .ilu{z-index:0}.card .cover img{z-index:1}.card .cover span{z-index:2}
+.card .cover:has(img)::after{z-index:1}
+.hero-img .frame{position:relative;aspect-ratio:16/9;background:var(--surface);overflow:hidden}
+.hero-img .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+/* Caixa de contato no meio do artigo */
+.cta-mid{margin:2.6rem 0;padding:1.6rem 1.7rem;background:var(--branco);border:1px solid var(--line);border-left:2px solid var(--dourado);display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;justify-content:space-between}
+.cta-mid b{font-family:var(--f-title);font-size:1.45rem;color:var(--cafe)}
+.cta-mid p{font-size:.95rem;color:var(--muted);max-width:42ch;margin-top:.3rem}
+.help{margin-top:2.6rem;padding-top:2rem;border-top:1px solid var(--line)}
+/* Botão fixo do WhatsApp */
+.fixo{position:fixed;right:22px;bottom:22px;z-index:40;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+.fixo.show{opacity:1;transform:none;pointer-events:auto}
+.fixo a{display:inline-flex;align-items:center;gap:.6rem;background:var(--cafe);color:var(--creme);text-decoration:none;font-weight:700;font-size:.95rem;padding:.85rem 1.3rem;border-radius:999px;box-shadow:0 16px 32px -14px rgba(59,36,24,.55);border:1px solid rgba(183,151,100,.6)}
+.fixo svg{width:20px;height:20px;color:#E9D9BE}
+@media (max-width:640px){.fixo{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}.fixo a{width:100%;justify-content:center;border-radius:6px}}
+.relacionados{padding:clamp(3rem,7vw,4.5rem) 0;background:var(--surface);border-top:1px solid var(--line)}
+.relacionados[hidden]{display:none}
+.top nav .btn{white-space:nowrap}
+@media (max-width:480px){.brand small{display:none}.top nav .btn{font-size:.8rem;padding:.5rem .8rem}}
