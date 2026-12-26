@@ -23,6 +23,11 @@
   }
   function foto(id, w) { return id ? 'https://images.unsplash.com/' + id + '?auto=format&fit=crop&w=' + (w || 900) + '&q=72' : ''; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // a planilha Google devolve datas como "Date(2026,11,26)" (mês começa em 0); converte para AAAA-MM-DD
+  function isoData(v) {
+    var m = /^Date\((\d+),(\d+),(\d+)/.exec(String(v || ''));
+    return m ? m[1] + '-' + ('0' + (+m[2] + 1)).slice(-2) + '-' + ('0' + m[3]).slice(-2) : v;
+  }
   function dataBR(iso) {
     var m = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
     var p = String(iso).split('-'); return p.length === 3 ? (+p[2]) + ' ' + m[+p[1] - 1] + ' ' + p[0] : iso;
@@ -38,7 +43,7 @@
       try {
         var cols = resp.table.cols.map(function (c) { return c.label || c.id; });
         var rows = resp.table.rows.map(function (r) {
-          var o = {}; r.c.forEach(function (c, i) { o[cols[i]] = c && c.v != null ? String(c.v) : ''; }); return o;
+          var o = {}; r.c.forEach(function (c, i) { o[cols[i]] = c && c.v != null ? String(c.v) : ''; }); o.data = isoData(o.data); return o;
         }).filter(function (o) { return o.slug && o.publicado.toLowerCase() !== 'não' && o.publicado.toLowerCase() !== 'nao'; });
         cb(rows);
       } catch (e) { cb(null); }
