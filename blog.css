@@ -96,7 +96,7 @@ a{color:inherit}
 
 /* Rodapé */
 footer{border-top:1px solid var(--line);padding:2rem 0;font-size:.85rem;color:var(--muted)}
-footer .wrap{display:flex;flex-direction:column;gap:.4rem}
+footer .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.4rem}
 footer b{color:var(--cafe)}
 
 /* Foto de abertura do artigo */
