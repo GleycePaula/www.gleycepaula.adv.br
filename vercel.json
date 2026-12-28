@@ -1,4 +1,150 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/artigo",
+      "has": [
+        {
+          "type": "query",
+          "key": "s",
+          "value": "blog-assentos-trabalho-em-pe"
+        }
+      ],
+      "destination": "/blog-assentos-trabalho-em-pe",
+      "permanent": true
+    },
+    {
+      "source": "/artigo",
+      "has": [
+        {
+          "type": "query",
+          "key": "s",
+          "value": "blog-contratar-pj-prestador-de-servicos"
+        }
+      ],
+      "destination": "/blog-contratar-pj-prestador-de-servicos",
+      "permanent": true
+    },
+    {
+      "source": "/artigo",
+      "has": [
+        {
+          "type": "query",
+          "key": "s",
+          "value": "blog-contribuicao-sindicato-empresa"
+        }
+      ],
+      "destination": "/blog-contribuicao-sindicato-empresa",
+      "permanent": true
+    },
+    {
+      "source": "/artigo",
+      "has": [
+        {
+          "type": "query",
+          "key": "s",
+          "value": "blog-escala-12x36-banco-de-horas"
+        }
+      ],
+      "destination": "/blog-escala-12x36-banco-de-horas",
+      "permanent": true
+    },
+    {
+      "source": "/artigo",
+      "has": [
+        {
+          "type": "query",
+          "key": "s",
+          "value": "blog-farmacia-injecao-insalubridade"
+        }
+      ],
+      "destination": "/blog-farmacia-injecao-insalubridade",
+      "permanent": true
+    },
+    {
+      "source": "/artigo",
+      "has": [
+        {
+          "type": "query",
+          "key": "s",
+          "value": "blog-feriado-natal-ano-novo"
+        }
+      ],
+      "destination": "/blog-feriado-natal-ano-novo",
+      "permanent": true
+    },
+    {
+      "source": "/artigo",
+      "has": [
+        {
+          "type": "query",
+          "key": "s",
+          "value": "blog-fim-da-escala-6x1-42-horas"
+        }
+      ],
+      "destination": "/blog-fim-da-escala-6x1-42-horas",
+      "permanent": true
+    },
+    {
+      "source": "/artigo",
+      "has": [
+        {
+          "type": "query",
+          "key": "s",
+          "value": "blog-fui-demitido-quais-meus-direitos"
+        }
+      ],
+      "destination": "/blog-fui-demitido-quais-meus-direitos",
+      "permanent": true
+    },
+    {
+      "source": "/artigo",
+      "has": [
+        {
+          "type": "query",
+          "key": "s",
+          "value": "blog-horas-extras-divisor-210"
+        }
+      ],
+      "destination": "/blog-horas-extras-divisor-210",
+      "permanent": true
+    },
+    {
+      "source": "/artigo",
+      "has": [
+        {
+          "type": "query",
+          "key": "s",
+          "value": "blog-plantao-sobreaviso-celular"
+        }
+      ],
+      "destination": "/blog-plantao-sobreaviso-celular",
+      "permanent": true
+    },
+    {
+      "source": "/artigo",
+      "has": [
+        {
+          "type": "query",
+          "key": "s",
+          "value": "blog-rescisao-indireta-quando-pedir"
+        }
+      ],
+      "destination": "/blog-rescisao-indireta-quando-pedir",
+      "permanent": true
+    },
+    {
+      "source": "/artigo",
+      "has": [
+        {
+          "type": "query",
+          "key": "s",
+          "value": "blog-video-no-trabalho-justa-causa"
+        }
+      ],
+      "destination": "/blog-video-no-trabalho-justa-causa",
+      "permanent": true
+    }
+  ]
 }
